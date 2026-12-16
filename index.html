@@ -86,7 +86,8 @@
   <script>
     const VALID_USER = 'Admin';
     const VALID_PASS = '1234';
-    const VALID_PASS = '1969';
+    const VALID_USER2 = 'Clay';
+    const VALID_PASS2 = '1969';
 
     const loginScreen = document.getElementById('loginScreen');
     const appScreen = document.getElementById('appScreen');
@@ -98,7 +99,7 @@
       const user = document.getElementById('username').value;
       const pass = document.getElementById('password').value;
 
-      if (user === VALID_USER && pass === VALID_PASS) {
+      if ([VALID_USER, VALID_USER2].includes(user) && ([VALID_PASS, VALID_PASS2].includes(pass)) {
         errorMsg.textContent = '';
         loginScreen.style.display = 'none';
         appScreen.style.display = 'block';
