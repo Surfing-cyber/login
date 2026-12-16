@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f9;
+    }
+    .box {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 280px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+    button:hover { background: #0056b3; }
+    #errorMsg { color: #d9534f; font-size: 14px; margin-top: 10px; }
+    #appScreen { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <div id="loginScreen" class="box">
+    <h2>Sign In</h2>
+    <form id="authForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Log In</button>
+    </form>
+    <p id="errorMsg"></p>
+  </div>
+
+  <!-- Protected Content View -->
+  <div id="appScreen" class="box">
+    <h2>Welcome!</h2>
+    <p>You are now logged in.</p>
+    <!-- Put your main HTML/app content here -->
+    <button id="logoutBtn" style="background: #6c757d;">Log Out</button>
+  </div>
+
+  <script>
+    const VALID_USER = 'admin';
+    const VALID_PASS = '1234';
+
+    const loginScreen = document.getElementById('loginScreen');
+    const appScreen = document.getElementById('appScreen');
+    const errorMsg = document.getElementById('errorMsg');
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === VALID_USER && pass === VALID_PASS) {
+        errorMsg.textContent = '';
+        loginScreen.style.display = 'none';
+        appScreen.style.display = 'block';
+      } else {
+        errorMsg.textContent = 'Invalid username or password.';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      document.getElementById('authForm').reset();
+      appScreen.style.display = 'none';
+      loginScreen.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
